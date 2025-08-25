@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONEPAGE REPORT • Unit Menengah & Tingkatan 6</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;           /* gelap elegan */
+      --panel:#121a22;        /* kad */
+      --muted:#cdd6e0;        /* teks lembut */
+      --text:#eef2f7;         /* teks utama */
+      --accent:#e11d48;       /* merah kontras */
+      --accent-2:#06b6d4;     /* cyan kontras */
+      --ring: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji';
+      color:var(--text); background: radial-gradient(1200px 1200px at 20% -10%, rgba(6,182,212,.15), transparent 55%),
+                         radial-gradient(900px 900px at 120% 10%, rgba(225,29,72,.10), transparent 50%), var(--bg);
+    }
+    .container{max-width:980px; margin:40px auto; padding:0 20px}
+
+    .header{display:grid; place-items:center; gap:14px; margin-bottom:18px}
+    .header img.logo{width:96px; height:96px; object-fit:contain; filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));}
+    .title{font-weight:700; font-size:clamp(20px,3vw,28px); letter-spacing:.3px; text-align:center}
+    .subtitle{opacity:.85; font-size:14px; text-align:center}
+
+    .card{position:relative; border:1px solid rgba(255,255,255,.06); background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+          backdrop-filter: blur(6px); border-radius:20px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+    .card::after{content:""; position:absolute; inset:-1px; border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(6,182,212,.35), rgba(225,29,72,.35)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;}
+
+    form{display:grid; gap:18px}
+    .grid{display:grid; gap:14px}
+    .cols-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    @media (max-width:860px){ .cols-3{grid-template-columns:1fr} }
+
+    label{display:block; font-size:13px; color:var(--muted); margin:0 0 8px}
+    input[type="text"], input[type="date"], input[type="time"], textarea {
+      width:100%; border:1px solid rgba(255,255,255,.08); background:#0d141b; color:var(--text);
+      border-radius:12px; padding:12px 14px; outline:none; font-size:14px; transition:.2s ease; box-shadow:inset 0 0 0 1px rgba(255,255,255,0)
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, textarea:focus{box-shadow:var(--ring); border-color:rgba(255,255,255,.18)}
+
+    .uploader{border:1.5px dashed rgba(255,255,255,.18); border-radius:16px; padding:14px; background:#0d141b}
+    .uploader .top{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+    .uploader .top svg{flex:0 0 auto}
+    .uploader small{color:var(--muted)}
+    .thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:12px}
+    @media (max-width:860px){ .thumbs{grid-template-columns:repeat(2, 1fr)} }
+    .thumb{aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:#0a0f14; border:1px solid rgba(255,255,255,.08); display:grid; place-items:center}
+    .thumb img{width:100%; height:100%; object-fit:cover}
+
+    .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px}
+    button{
+      appearance:none; border:0; border-radius:999px; padding:12px 18px; font-weight:600; cursor:pointer; transition:.2s ease; font-size:14px
+    }
+    .btn-primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:white; box-shadow:0 12px 30px rgba(6,182,212,.25)}
+    .btn-primary:hover{transform:translateY(-1px)}
+    .btn-ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.14)}
+
+    .note{font-size:12px; color:var(--muted)}
+    .footer{opacity:.8; text-align:center; margin-top:18px; font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img class="logo" src="https://i.postimg.cc/sfHBGgth/Logo-JPN-KEDAH-HITAM.png" alt="Logo JPN Kedah" />
+      <div class="title">ONEPAGE REPORT — Unit Menengah & Tingkatan 6</div>
+      <div class="subtitle">Sektor Pengurusan Sekolah • Paparan borang laporan profesional & moden</div>
+    </header>
+
+    <section class="card">
+      <form id="reportForm">
+        <div class="grid">
+          <div>
+            <label for="pelapor">Nama Pelapor</label>
+            <input id="pelapor" name="pelapor" type="text" placeholder="cth: Zuherly Zolkapali" required />
+          </div>
+          <div>
+            <label for="aktiviti">Nama Aktiviti</label>
+            <input id="aktiviti" name="aktiviti" type="text" placeholder="cth: Program STEM & TVET" required />
+          </div>
+        </div>
+
+        <div class="grid cols-3">
+          <div>
+            <label for="tarikh">Tarikh</label>
+            <input id="tarikh" name="tarikh" type="date" required />
+          </div>
+          <div>
+            <label for="hari">Hari</label>
+            <input id="hari" name="hari" type="text" placeholder="cth: Isnin" required />
+          </div>
+          <div>
+            <label for="masa">Masa</label>
+            <input id="masa" name="masa" type="time" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="objektif">Objektif Program</label>
+          <textarea id="objektif" name="objektif" placeholder="Nyatakan 1–3 objektif utama program" required></textarea>
+        </div>
+
+        <div>
+          <label for="impak">Impak Program</label>
+          <textarea id="impak" name="impak" placeholder="Huraikan impak/kesinambungan yang dicapai" required></textarea>
+        </div>
+
+        <div class="uploader">
+          <div class="top">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 16V7m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.5A4.5 4.5 0 0 1 15.5 21h-7A4.5 4.5 0 0 1 4 16.5a4.5 4.5 0 0 1 4.5-4.5h.4A5 5 0 0 1 18 9.5 5 5 0 0 1 20 16.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <strong>Muat naik 4 keping gambar</strong><br>
+              <small>Pilih tepat 4 gambar (format .jpg/.png/.webp)</small>
+            </div>
+          </div>
+          <input id="images" name="images" type="file" accept="image/*" multiple required />
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generateBtn" class="btn-primary">Jana Laporan (PDF)</button>
+          <button type="reset" class="btn-ghost">Kosongkan Borang</button>
+        </div>
+        <div class="note">Nota: PDF yang dijana akan memaparkan butiran mengikut urutan borang dan 4 gambar disusun 2×2 pada halaman yang sama.</div>
+      </form>
+    </section>
+
+    <div class="footer">© <span id="year"></span> Unit Menengah & Tingkatan 6 • Sektor Pengurusan Sekolah</div>
+  </div>
+
+  <!-- jsPDF & AutoTable (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-8NaV+2r4P6zV3V0+H1+8l7vGzWv0gJrJZ4a4Z8qKz5oQ+FZ1/0YV1KJkqvT1BzW1dY0h7HqU9r9rYj6yVb1D2w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.3/jspdf.plugin.autotable.min.js" integrity="sha512-0w3myvC6A1HkUZVODwQFlQ7m4sUe8b+qVv3A8GshyT1FqfHf6p0c8i0x4v1Tn3Ew2c2YbJH4c8pF3g0d0m7BfQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    const thumbs = document.getElementById('thumbs');
+    const imagesInput = document.getElementById('images');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    imagesInput.addEventListener('change', () => {
+      thumbs.innerHTML = '';
+      const files = Array.from(imagesInput.files || []);
+      files.slice(0,4).forEach(file => {
+        const url = URL.createObjectURL(file);
+        const div = document.createElement('div');
+        div.className = 'thumb';
+        const img = new Image();
+        img.src = url; img.alt = file.name;
+        div.appendChild(img);
+        thumbs.appendChild(div);
+      });
+    });
+
+    async function fileToDataURL(file){
+      return new Promise((resolve, reject)=>{
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function fetchImageAsDataURL(url){
+      try{
+        const res = await fetch(url, {mode:'cors'});
+        const blob = await res.blob();
+        return await fileToDataURL(blob);
+      }catch(e){
+        console.warn('Gagal memuat logo terus dari URL, cuba jadikan <img> dan lerai via canvas.', e);
+        return await imgElementToDataURL(url);
+      }
+    }
+
+    function imgElementToDataURL(src){
+      return new Promise((resolve, reject)=>{
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () =>{
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', async ()=>{
+      const pelapor = document.getElementById('pelapor').value.trim();
+      const aktiviti = document.getElementById('aktiviti').value.trim();
+      const tarikh = document.getElementById('tarikh').value;
+      const hari = document.getElementById('hari').value.trim();
+      const masa = document.getElementById('masa').value; // 24h
+      const objektif = document.getElementById('objektif').value.trim();
+      const impak = document.getElementById('impak').value.trim();
+
+      const files = Array.from(imagesInput.files || []);
+      if(!pelapor || !aktiviti || !tarikh || !hari || !masa || !objektif || !impak){
+        alert('Sila lengkapkan semua butiran borang.');
+        return;
+      }
+      if(files.length !== 4){
+        alert('Sila muat naik tepat 4 keping gambar.');
+        return;
+      }
+
+      // Inisialisasi dokumen PDF
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({unit:'mm', format:'a4', compress:true});
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const marginX = 15; const marginTop = 16; let y = marginTop;
+
+      // Header dengan logo & tajuk
+      try{
+        const logoData = await fetchImageAsDataURL('https://i.postimg.cc/sfHBGgth/Logo-JPN-KEDAH-HITAM.png');
+        const logoW = 28; const logoH = 28;
+        const logoX = (pageW - logoW) / 2;
+        doc.addImage(logoData, 'PNG', logoX, y, logoW, logoH, undefined, 'FAST');
+      }catch{ /* skip jika gagal */ }
+      y += 32;
+
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(14);
+      doc.text('ONEPAGE REPORT — UNIT MENENGAH & TINGKATAN 6', pageW/2, y, {align:'center'});
+      y += 7;
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(11);
+      doc.text('Sektor Pengurusan Sekolah', pageW/2, y, {align:'center'});
+      y += 5;
+
+      // Garisan halus
+      doc.setDrawColor(200,200,200);
+      doc.setLineWidth(0.2);
+      doc.line(marginX, y, pageW - marginX, y);
+      y += 6;
+
+      // Jadual butiran menggunakan AutoTable
+      const tableBody = [
+        ['Nama Pelapor', pelapor],
+        ['Nama Aktiviti', aktiviti],
+        ['Tarikh', new Date(tarikh).toLocaleDateString('ms-MY', {day:'2-digit', month:'long', year:'numeric'})],
+        ['Hari', hari],
+        ['Masa', masa],
+        ['Objektif Program', objektif],
+        ['Impak Program', impak]
+      ];
+
+      doc.autoTable({
+        startY: y,
+        head: [['Butiran', 'Maklumat']],
+        body: tableBody,
+        theme: 'grid',
+        styles: {fontSize:10, cellPadding:3},
+        headStyles: {fillColor:[225,29,72], textColor:255, halign:'left'},
+        columnStyles: {
+          0: {cellWidth: 55, fontStyle:'bold'},
+          1: {cellWidth: pageW - marginX*2 - 55}
+        },
+        margin:{left: marginX, right: marginX}
+      });
+
+      y = doc.lastAutoTable.finalY + 8;
+
+      // Tajuk gambar
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(12);
+      doc.text('Lampiran Gambar Program', pageW/2, y, {align:'center'});
+      y += 4;
+      doc.setDrawColor(200,200,200); doc.setLineWidth(0.2); doc.line(marginX, y, pageW - marginX, y);
+      y += 6;
+
+      // Susun 4 gambar: 2×2 berpusat
+      const gap = 6;
+      const maxContentW = pageW - marginX*2;
+      const cellW = (maxContentW - gap) / 2; // dua kolum
+      const targetH = 58; // tinggi anggaran setiap gambar (akan skala ikut ratio)
+
+      async function imageDimsFromDataURL(dataURL){
+        return new Promise(resolve=>{
+          const img = new Image();
+          img.onload = () => resolve({w: img.naturalWidth, h: img.naturalHeight});
+          img.src = dataURL;
+        });
+      }
+
+      const dataURLs = [];
+      for(const f of files){ dataURLs.push(await fileToDataURL(f)); }
+
+      // dua baris: index 0..1 (row 1), 2..3 (row 2)
+      for(let row=0; row<2; row++){
+        const idxA = row*2, idxB = row*2 + 1;
+        const pair = [dataURLs[idxA], dataURLs[idxB]];
+        let rowH = 0;
+        for(let col=0; col<2; col++){
+          const data = pair[col];
+          const dims = await imageDimsFromDataURL(data);
+          // Skala gambar agar muat dalam cellW × targetH (fit contain)
+          const ratio = Math.min(cellW / dims.w, targetH / dims.h);
+          const drawW = Math.max(10, dims.w * ratio);
+          const drawH = Math.max(10, dims.h * ratio);
+          rowH = Math.max(rowH, drawH);
+          // X untuk 2 kolum, centerkan cell
+          const cellX = marginX + (col === 0 ? 0 : (cellW + gap));
+          const x = cellX + (cellW - drawW)/2;
+          // Tambah halaman jika rendah ruang
+          if(y + drawH > pageH - 15){ doc.addPage(); y = marginTop; }
+          doc.addImage(data, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
+        }
+        y += rowH + 6;
+      }
+
+      // Tarikh/jam jana
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9);
+      const now = new Date();
+      const stamp = now.toLocaleString('ms-MY', {hour12:false});
+      doc.text(`Dijana pada: ${stamp}`, marginX, pageH - 10);
+
+      // Nama fail
+      const safeAct = aktiviti.replace(/[^A-Za-z0-9\- _]/g,'').replace(/\s+/g,'_');
+      const safeDate = tarikh || now.toISOString().slice(0,10);
+      const filename = `OnePageReport_${safeAct || 'Aktiviti'}_${safeDate}.pdf`;
+      doc.save(filename);
+    });
+  </script>
+</body>
+</html>
